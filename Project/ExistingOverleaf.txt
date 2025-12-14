@@ -1,0 +1,183 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{booktabs}
+
+\title{Comparison of Machine Learning Classification Models for Predicting Titanic Passenger Survival}
+\author{Farah Abdi (Roll No: 2470467)}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The sinking of the Titanic in 1912 is one of the most well-known disasters in maritime history. 
+Predicting passenger survival has become a benchmark problem for testing machine learning algorithms. 
+This study applies multiple classification models including Logistic Regression, Decision Tree, Random Forest, 
+XGBoost, and LightGBM on the Titanic dataset. Data preprocessing steps include handling missing values, 
+feature encoding, and discretization of continuous features such as Age and Fare. Experimental results 
+show that ensemble models outperform simpler classifiers, with Random Forest and LightGBM providing 
+the highest predictive performance. This work highlights the importance of proper preprocessing and model 
+comparison in survival prediction tasks.
+\end{abstract}
+
+\section{Introduction}
+The tragic sinking of the RMS Titanic in April 1912 resulted in over 1500 deaths, making it one of the most 
+devastating maritime disasters in history. Understanding the factors that influenced survival is not only of 
+historical interest but also serves as a classic machine learning problem. This project aims to build predictive 
+models that classify passengers as survivors or non-survivors using demographic and socio-economic features 
+from the Titanic dataset.
+
+\section{Literature Review}
+Previous studies on Titanic survival prediction reveal that Random Forest often achieves the highest accuracy, 
+with reported values around 81--86\%. Other works show that ensemble methods such as Gradient Boosting 
+and Voting Classifiers can outperform Random Forest. More recent research introduces advanced algorithms 
+such as LightGBM (LGBM) and XGBoost, which have shown promising results in related classification tasks. 
+These findings indicate the importance of comparing multiple models for robust conclusions \cite{ref1,ref2,ref3}.
+
+\section{Dataset Description}
+The dataset used in this study is the publicly available Kaggle Titanic dataset, consisting of passenger 
+demographics, socio-economic details, and survival labels. Table~\ref{tab:data} lists the main attributes.
+
+\begin{table}[H]
+\centering
+\caption{Titanic Dataset Attributes}
+\label{tab:data}
+\begin{tabular}{ll}
+\toprule
+\textbf{Attribute} & \textbf{Description} \\
+\midrule
+Survival & Survival (0 = No, 1 = Yes) \\
+Pclass & Ticket class (1 = 1st, 2 = 2nd, 3 = 3rd) \\
+Sex & Passenger gender \\
+Age & Age in years \\
+SibSp & Number of siblings/spouses aboard \\
+Parch & Number of parents/children aboard \\
+Ticket & Ticket number \\
+Fare & Ticket fare \\
+Cabin & Cabin number \\
+Embarked & Port of Embarkation (C = Cherbourg, Q = Queenstown, S = Southampton) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Methodology}
+The methodology consists of five steps:
+\begin{enumerate}
+    \item \textbf{Exploratory Data Analysis (EDA)}: Visualizing distributions and survival patterns.
+    \item \textbf{Data Cleaning}: Handling missing values (Age, Fare, Embarked).
+    \item \textbf{Feature Engineering}: Discretization of Age and Fare, creation of new categorical features.
+    \item \textbf{Encoding}: Label encoding of categorical variables (Sex, Embarked).
+    \item \textbf{Model Training}: Splitting into 80\% training and 20\% testing sets, then applying different classifiers.
+\end{enumerate}
+
+% --------- Insert Graphs ----------
+\subsection*{Graphs from EDA}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{fare_binning.png}
+    \caption{Enter Caption}
+    \label{fig:placeholder}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{survival_by_class.png}
+    \caption{Enter Caption}
+    \label{fig:placeholder}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\linewidth]{survival_by_gender.png}
+\caption{Survival distribution by Gender}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\linewidth]{age_distribution.png}
+\caption{Age Distribution of Passengers}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\linewidth]{fare_distribution.png}
+\caption{Fare Distribution showing skewness}
+\end{figure}
+
+\subsection*{Graphs from Discretization}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\linewidth]{age_binning.png}
+\caption{Discretization of Age using Equal Width and Equal Frequency Binning}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\linewidth]{fare_binning.png}
+\caption{Discretization of Fare using Equal Width and Equal Frequency Binning}
+\end{figure}
+
+\section{Models and Experiments}
+We implemented five machine learning classifiers:
+\begin{itemize}
+    \item Logistic Regression (LR)
+    \item Decision Tree (DT)
+    \item Random Forest (RF)
+    \item XGBoost (XGB)
+    \item LightGBM (LGBM)
+\end{itemize}
+
+Model performance is evaluated using accuracy and cross-validation score.
+
+\section{Results and Discussion}
+Table~\ref{tab:results} shows the performance of the models.
+
+\begin{table}[H]
+\centering
+\caption{Model Performance Results}
+\label{tab:results}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Model} & \textbf{Accuracy} & \textbf{Cross-Validation Score} \\
+\midrule
+Logistic Regression & 0.78 & 0.78 \\
+Decision Tree & 0.77 & 0.77 \\
+Random Forest & 0.81 & 0.81 \\
+XGBoost & 0.78 & 0.81 \\
+LightGBM & 0.76 & 0.82 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\linewidth]{model_accuracy.png}
+\caption{This graph shows that Random Forest is the best.}
+\end{figure}
+
+\section{Conclusion}
+This project compared multiple classification models for predicting Titanic passenger survival. Random Forest 
+achieved the best accuracy, while LightGBM obtained the highest cross-validation score. The analysis revealed 
+that Gender and Passenger Class were the most important predictors of survival. Future work may include 
+hyperparameter tuning, ensemble stacking, and applying deep learning models for further improvements.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} A. E. Amalia and C. Rahayu, ``Comparison of Machine Learning Classification Models in Predicting The Titanic Survival Rate,'' \textit{IJCSHAI}, vol. 2, no. 1, pp. 37--41, Feb. 2025.
+\bibitem{ref2} Ekinci, E., Omurca, S., \& Acun, N., ``A Comparative Study on Machine Learning Techniques Using Titanic Dataset,'' \textit{ResearchGate}, 2018.
+\bibitem{ref3} Singh, K., Nagpal, R., \& Sehgal, R., ``Exploratory Data Analysis and Machine Learning on Titanic Disaster Dataset,'' \textit{IEEE Confluence}, 2020.
+\end{thebibliography}
+
+\end{document}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{age_distribution.png}
+    \caption{Enter Caption}
+\begin{figure}
+        \centering
+        \includegraphics[width=0.5\linewidth]{fare_distribution.png}
+        \caption{Enter Caption}
+        \label{fig:placeholder}
+    \end{figure}
+        \label{fig:placeholder}
+\end{figure}
